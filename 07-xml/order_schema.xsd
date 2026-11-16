@@ -5,30 +5,38 @@
       <xs:sequence>
         <xs:element name="orderId" type="xs:string" />
         <xs:element name="customer">
-            <xs:complexType>
-                <xs:sequence>
-                    <xs:element name="fullName" />
-                    <xs:element name="email" />
-                </xs:sequence>
-            </xs:complexType>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="fullName" type="xs:string" />
+              <xs:element name="email" type="xs:string" />
+            </xs:sequence>
+          </xs:complexType>
         </xs:element>
         <xs:element name="items">
-            <xs:complexType>
-                <xs:sequence>
-                    <xs:element></xs:element>
-                </xs:sequence>
-            </xs:complexType>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="item" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="sku" type="xs:string" />
+                    <xs:element name="quantity" type="xs:positiveInteger" />
+                    <xs:element name="unitPrice" type="xs:decimal" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
         </xs:element>
-        <xs:element name="category">
-            <xs:simpleType>
-                <xs:restriction base="xs:string" >
-                    <xs:enumeration value="electronics"></xs:enumeration>
-                    <xs:enumeration value="books"></xs:enumeration>
-                    <xs:enumeration value="clothing"></xs:enumeration>
-                </xs:restriction>
-            </xs:simpleType>
+        <xs:element name="status">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="pending" />
+              <xs:enumeration value="shipped" />
+              <xs:enumeration value="delivered" />
+              <xs:enumeration value="cancelled" />
+            </xs:restriction>
+          </xs:simpleType>
         </xs:element>
-        <xs:element name="inStock" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
