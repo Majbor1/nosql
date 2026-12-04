@@ -157,7 +157,7 @@ db.employees.deleteMany({ department: "Marketing", is_remote: false });
 
 > deleteOne(filter): removes at most one (the first matching) document.
 
-> deleteMany(filter): removes all documents that match the filter 
+> deleteMany(filter): removes all documents that match the filter. 
 
 ---
 
@@ -184,7 +184,7 @@ db.employees.find({
   $or: [{ is_remote: true }, { city: "New York" }]
 });
 
-// Array operators ($all,$size)
+// Array operators ($all, $size)
 db.employees.find({ skills: { $all: ["Python", "Docker"], $size: 3 } });
 ```
 
@@ -212,7 +212,7 @@ db.employees.updateOne(
 
 Data processing through multi-stage pipelines:
 
-[ Collection ] ➔ $match ➔ $group ➔ $project ➔ $sort ➔ [ Result ]
+[ Collection ] --> $match --> $group --> $project --> $sort --> [ Result ]
 
 - `$match`: Filters documents (equivalent to `WHERE`)
 
@@ -257,13 +257,130 @@ _paginate: false
 # Running MongoDB
 
 1. Clone `nosql` repository in VS Code.
-1. Open a terminal window in the `mongo` folder.
-1. Run MongoDB: `docker compose up -d`
-1. Connect to MongoDB in VS Code (use MongoDB extension) with a connection string:
+2. Open a terminal window in the `mongo` folder.
+3. Run MongoDB: `docker compose up -d`
+4. Connect to MongoDB in VS Code (use MongoDB extension) with a connection string:
     
     `mongodb://root:password@localhost:27017/?authSource=admin`
 
-1. Open a playground
+5. Open a playground.
    
 ---
 
+# == CRUD ==
+
+---
+
+# Task 1: Retrieve & Filter
+
+Run the `employees.js` script to load the sample dataset into `company_db.employees`.
+
+Write a query to retrieve all employees working in the `"Engineering"` department.
+
+---
+
+# Task 2: Insert Document
+
+Using `company_db.employees`, insert a new employee document using `insertOne` with the following fields:
+- `first_name`: `"Liam"`
+- `last_name`: `"Carter"`
+- `email`: `"liam.carter@techcorp.com"`
+- `department`: `"Data"`
+- `salary`: `87000`
+- `is_remote`: `true`
+- `skills`: `["Python", "MongoDB"]`
+
+> Verify that the document was added using `findOne`.
+
+---
+
+# Task 3: Projection, Sorting & Remote Filter
+
+Using `company_db.employees`, find all remote employees (`is_remote: true`).
+
+Display only `first_name`, `last_name`, and `salary` (**exclude** `_id`), and sort the results by `salary` descending (`-1`).
+
+---
+
+# Task 4: Compound Conditions, Arrays & Limit
+
+Using `company_db.employees`, write a query to find employees who:
+- earn **more than** `75000` (`$gt`),
+- work in `"New York"` **or** `"Chicago"` (`$in`),
+- have `"Python"` in their `skills` array.
+
+Sort the matching documents by `salary` descending (`-1`) and limit the output to the top `2` results.
+
+---
+
+# Task 5: Atomic Updates & Conditional Cleanup
+
+Using `company_db.employees`, perform the following two write operations:
+
+1. **Atomic Update:** Find the employee with `email: "bob.jones@techcorp.com"` and in a **single** `updateOne` call:
+   - increase `salary` by `4000` (`$inc`),
+   - set `is_remote` to `true` (`$set`),
+   - add `"TypeScript"` to `skills` (`$push`).
+2. **Conditional Delete:** Remove all documents where `department: "Marketing"` and `is_remote: false` using `deleteMany`.
+
+> Verify your changes with `find()` or `findOne()`.
+
+---
+
+# == AGGREGATION PIPELINE ==
+
+---
+
+# Task 6: Filter Remote & Group
+
+Using `company_db.employees`, write an aggregation pipeline that:
+- filters employees who are remote (`$match: { is_remote: true }`),
+- groups them by `department` (`$group`) and calculates `headcount` (`$sum: 1`),
+- sorts the results by `headcount` descending (`$sort`).
+
+---
+
+# Task 7: Average
+
+Using `company_db.employees`, write an aggregation pipeline that:
+- groups documents by `city` (`$group`),
+- computes `avg_salary` (`$avg: "$salary"`) and `employees_count` (`$sum: 1`),
+- sorts cities by `avg_salary` descending (`$sort`).
+
+---
+
+# Task 8: Count & Project
+
+Using `ecommerce_db.orders`, write an aggregation pipeline that:
+- filters orders with `status: "COMPLETED"` (`$match`),
+- projects `order_id`, `order_date`, and `customer_name: "$customer.full_name"` (`$project`), excluding `_id`,
+- sorts by `order_date` ascending (`$sort`).
+
+---
+
+# Task 9: Unwind Items & Revenue by Country
+
+Using `ecommerce_db.orders`, write an aggregation pipeline that:
+- keeps only orders with `status: "COMPLETED"` (`$match`),
+- unwinds the `items` array (`$unwind: "$items"`),
+- groups by `customer.country` (`$group`) and calculates:
+  - `total_units`: `$sum: "$items.quantity"`,
+  - `total_revenue`: `$sum: { $multiply: ["$items.quantity", "$items.unit_price"] }`,
+- sorts by `total_revenue` descending (`$sort`).
+
+---
+
+# Task 10: Top Spenders & Export Collection
+
+Using `ecommerce_db.orders`, build a multi-stage aggregation pipeline that:
+1. Filters orders with `status: "COMPLETED"` (`$match`).
+2. Unwinds `items` (`$unwind: "$items"`).
+3. Groups by customer full name (`_id: "$customer.full_name"`) and calculates:
+   - `country`: `$first: "$customer.country"`,
+   - `total_spent`: `$sum: { $multiply: ["$items.quantity", "$items.unit_price"] }`,
+   - `items_bought`: `$sum: "$items.quantity"`.
+
+---
+
+4. Filters customers with `total_spent` **strictly greater than** `200` (`$match: { total_spent: { $gt: 200 } }`).
+5. Sorts by `total_spent` descending (`$sort`) and saves the result to a collection named `top_spenders` using `$out`.
