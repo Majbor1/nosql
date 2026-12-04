@@ -267,6 +267,46 @@ _paginate: false
    
 ---
 
+# MongoDB Shell (`mongosh`)
+
+- Official interactive CLI and JavaScript environment for MongoDB
+- Run CRUD queries, aggregation pipelines, and administrative commands
+- Execute `.js` scripts and seed files (e.g., `employees.js`, `ecommerce.js`)
+- Supports JS syntax, variables, loops, and `console.table()` output
+- Works interactively or via `docker exec` without local installation
+
+---
+
+# Mongosh
+
+- Launching from Docker container (terminal window)
+
+  `docker exec -it mongodb_lab mongosh -u root -p password --authenticationDatabase admin`
+
+- Executing .js files (terminal window)
+
+  `docker exec -i mongodb_lab mongosh -u root -p password --authenticationDatabase admin < /home/student/Desktop/nosql/04-mongo/employees.js`
+
+
+---
+
+# Mongosh Statements
+
+- Basic Statements
+  ```
+  show dbs                        // show databases
+  use <database_name>             // switch database
+  show collections                // show collections
+  db.coll.find()                  // finds documents in collection coll
+  db.coll.insertOne({...})        // inserts data
+  load("myScript.js")             // run Javascript file
+  ```
+
+- Mongosh Cheat Sheet
+  <https://www.mongodb.com/docs/mongodb-shell/reference/cheatsheet/>
+
+---
+
 # == CRUD ==
 
 ---
