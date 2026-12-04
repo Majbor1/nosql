@@ -84,19 +84,126 @@ _paginate: false
 
 ---
 
-# CRUD Operations Overview
+# MongoDB Query Language (MQL)
 
+**CRUD** Operations on Collections (`db.<collection>.<method>`):
 - **Create**: insertOne(), insertMany()
-
 - **Read**: find(filter, projection), findOne()
-
 - **Update**: updateOne(), updateMany() with operators ($set, $inc, $push)
-
 - **Delete**: deleteOne(), deleteMany()
 
+---
+
+# Read Example (`find` & `findOne`)
+
+**1. Retrieve all documents vs. a single document:**
+
 ```javascript
-// Example: Find active users in Krakow
-db.users.find({ status: "active", "address.city": "Krakow" })
+// All documents
+db.employees.find();
+
+ // First match
+db.employees.findOne({ email: "alice.smith@techcorp.com" });
+```
+
+---
+
+# Filtering & Projection Example
+
+```javascript
+db.employees.find(
+  { department: "Engineering", is_remote: true },    // Filter (WHERE)
+  { _id: 0, first_name: 1, last_name: 1, salary: 1 } // Projection (SELECT)
+)
+.sort({ salary: -1 })                                // ORDER BY salary DESC
+.limit(3);                                           // LIMIT 3
+```
+
+> Projection: 1 = include, 0 = exclude
+
+---
+
+# Create Example
+
+```javascript
+db.employees.insertOne({ first_name: "Anna", department: "Data", salary: 88000 });
+
+db.employees.insertMany([
+  { first_name: "Mark", department: "Sales", salary: 64000 },
+  { first_name: "Kate", department: "Data", salary: 91000 }
+]);
+```
+
+---
+
+# Update Example
+
+```javascript
+db.employees.updateOne(
+  { email: "alice.smith@techcorp.com" },
+  { $set: { city: "Boston", is_remote: false } }
+);
+```
+
+---
+
+# Delete Example
+
+```javascript
+db.employees.deleteOne({ email: "bob.jones@techcorp.com" });
+
+db.employees.deleteMany({ department: "Marketing", is_remote: false });
+```
+
+> deleteOne(filter): removes at most one (the first matching) document.
+
+> deleteMany(filter): removes all documents that match the filter 
+
+---
+
+# Query & Update Operators
+
+- Comparison: `$eq, $ne, $gt, $gte, $lt, $lte, $in, $nin`
+- Logical: `$and, $or, $not`
+- Array: `$all, $elemMatch, $size`
+- Update Modifiers:
+  - `$set`: Set or overwrite field values
+  - `$unset`: Remove a field from a document
+  - `$inc`: Atomically increment/decrement a numeric value
+  - `$push / $pull`: Add or remove elements in an array
+
+---
+
+# Query Operators Examples
+
+```javascript
+// Comparison ($gt, $in) & Logical ($or)
+db.employees.find({
+  salary: { $gt: 80000 },
+  department: { $in: ["Engineering", "Data"] },
+  $or: [{ is_remote: true }, { city: "New York" }]
+});
+
+// Array operators ($all,$size)
+db.employees.find({ skills: { $all: ["Python", "Docker"], $size: 3 } });
+```
+
+---
+
+# Update Operators Examples
+
+- atomic increment ($inc),
+- set field ($set),
+- push to array ($push)
+
+```javascript
+db.employees.updateOne(
+  { email: "alice.smith@techcorp.com" },
+  {
+    $inc: { salary: 5000 }, $set: { job_title: "Senior Backend Developer" },
+    $push: { skills: "Kubernetes" }
+  }
+);
 ```
 
 ---
@@ -117,6 +224,27 @@ Data processing through multi-stage pipelines:
 
 ---
 
+# Aggregation Pipeline Examples
+
+**Filter (`$match`), Group & Average (`$group`), and Sort (`$sort`):**
+
+```javascript
+db.employees.aggregate([
+  { $match: { is_remote: true } },        // filter (WHERE)
+  { $group: {                             // group (GROUP BY)
+      _id: "$department",
+      avg_salary: { $avg: "$salary" },
+      headcount: { $sum: 1 } }},
+  {$sort: { avg_salary: -1 } }            // sort (ORDER BY)
+]);
+```
+
+- `$match`: filters documents to remote employees only (`is_remote: true`).
+- `$group`: groups by `department` (`_id: "$department"`), calculates average pay (`$avg: "$salary"`), and counts employees (`$sum: 1`).
+- `$sort`: orders groups by `avg_salary` descending (`-1`).
+
+---
+
 <!--
 _class: lead invert
 _paginate: false
@@ -129,13 +257,13 @@ _paginate: false
 # Running MongoDB
 
 1. Clone `nosql` repository in VS Code.
-2. Open a terminal window in the `mongo` folder.
-3. Run MongoDB: `docker compose up -d`
-4. Create a connection to MongoDB in VS Code (use Database Client extension).
-   - Username: `root`
-   - Password: `password`
+1. Open a terminal window in the `mongo` folder.
+1. Run MongoDB: `docker compose up -d`
+1. Connect to MongoDB in VS Code (use MongoDB extension) with a connection string:
+    
+    `mongodb://root:password@localhost:27017/?authSource=admin`
+
+1. Open a playground
    
 ---
-
-# Task 1: ...
 

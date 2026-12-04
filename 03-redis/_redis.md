@@ -4,16 +4,16 @@ theme: default
 paginate: true
 size: 16:9
 ---
-
 <!--
 _class: lead invert
 _paginate: false
 -->
 
 # Introduction to Redis
+
 ## High-Performance In-Memory Data Store
 
-**Course:** NoSQL Databases  
+**Course:** NoSQL Databases
 
 ---
 
@@ -29,12 +29,12 @@ _paginate: false
 
 # Disk vs. In-Memory Storage
 
-| Feature | Relational / Document DBs (PostgreSQL, Mongo) | In-Memory Stores (Redis) |
-| :--- | :--- | :--- |
-| **Primary Storage** | Disk (NVMe / SSD / HDD) | **RAM** |
-| **Latency** | Milliseconds ($\approx 1 - 10\text{ ms}$) | **Sub-millisecond** ($\approx 100 - 500\text{ }\mu\text{s}$) |
-| **Throughput** | Thousands of ops/sec | **100,000+ ops/sec** per core |
-| **Volatleness** | Persistent by default | Volatile (requires snapshotting) |
+| Feature                   | Relational / Document DBs (PostgreSQL, Mongo) | In-Memory Stores (Redis)                                             |
+| :------------------------ | :-------------------------------------------- | :------------------------------------------------------------------- |
+| **Primary Storage** | Disk (NVMe / SSD / HDD)                       | **RAM**                                                        |
+| **Latency**         | Milliseconds ($\approx 1 - 10\text{ ms}$)   | **Sub-millisecond** ($\approx 100 - 500\text{ }\mu\text{s}$) |
+| **Throughput**      | Thousands of ops/sec                          | **100,000+ ops/sec** per core                                  |
+| **Volatleness**     | Persistent by default                         | Volatile (requires snapshotting)                                     |
 
 ---
 
@@ -164,7 +164,6 @@ ZREVRANGE leaderboard 0 1 WITHSCORES
 # Key Expiration & TTL (Time-To-Live)
 
 - Keys can be configured to self-destruct after a specified time window.
-
 - Useful for automatic cache invalidation and temporary session management.
 
 ```bash
@@ -213,7 +212,6 @@ _paginate: false
 
 # Practical Tasks
 
-
 ---
 
 # Running Redis
@@ -221,9 +219,10 @@ _paginate: false
 1. Clone `nosql` repository in VS Code.
 2. Open a terminal window in the `redis` folder.
 3. Run Redis: `docker compose up -d`
-4. Create a connection to Redis in VS Code (use Database Client extension), 
+4. Create a connection to Redis in VS Code (use Database Client extension),
 
    > _Leave username and password blank._
+   >
 
 ---
 
@@ -243,21 +242,19 @@ Create a session key for a logged-in user and set it to expire automatically aft
 
 1. Create a session key with value 'user_42'
 
-       SET session:token:xyz987 "user_42"
-
+   SET session:token:xyz987 "user_42"
 2. Set an expiration time of 30 seconds on the session
 
-       EXPIRE session:token:xyz987 30
+   EXPIRE session:token:xyz987 30
 
 ---
 
 3. Check the remaining Time-To-Live (TTL) in seconds
 
-       TTL ...
-
+   TTL ...
 4. Retrieve the session value before it expires
 
-       GET ...
+   GET ...
 
 ---
 
@@ -267,21 +264,19 @@ Track real-time statistics for page views and website visits using atomic increm
 
 1. Initialize a page view counter for the homepage
 
-       SET stats:pageviews:home 100
-
+   SET stats:pageviews:home 100
 2. Increment the counter by 1 (simulating a new visit)
 
-       INCR ...
+   INCR ...
 
 ---
 
 3. Add 50 views at once (simulating a batch update)
 
-       INCRBY ...
-
+   INCRBY ...
 4. Read the updated counter value
 
-       ...
+   ...
 
 ---
 
@@ -290,8 +285,7 @@ Track real-time statistics for page views and website visits using atomic increm
 Store a temporary discount code SUMMER2026 that offers a 20% discount and automatically expires in 60 seconds using a single atomic command.
 
 1. Create key 'promo:summer' with value '20_OFF' that expires in 60 seconds
-
-1. Verify the key exists and check its TTL
+2. Verify the key exists and check its TTL
 
 ---
 
@@ -301,15 +295,13 @@ Practice inspecting existing keys and removing expired or unused entries.
 
 1. List all keys matching the pattern 'stats:*'
 
-       KEYS stats:*
-
+   KEYS stats:*
 2. Check if the promo key exists (returns 1 if exists, 0 if not)
 
-       EXISTS ...
-
+   EXISTS ...
 3. Delete the pageview counter key manually
 
-       ...
+   ...
 
 ---
 
@@ -334,7 +326,6 @@ Write and execute the appropriate Redis commands to perform the following action
 **A. Basic Retrieval & Bulk Reading**
 
 1. Fetch Configuration: Read and display the site name stored in `config:site_name`.
-
 2. Bulk Read User Profile: Retrieve all three attributes (`name`, `email`, and `status`) for User 101 using a single query.
 
 ---
@@ -342,9 +333,7 @@ Write and execute the appropriate Redis commands to perform the following action
 **B. Managing TTL & Expiration Timers**
 
 1. Check Promo TTL: Check how many seconds are remaining before the promotional code `promo:code:FALL2026` expires.
-
 2. Extend Session: The user `user:101` performed an action. Extend their active session token `session:token:usr101_abc` so that it stays valid for another 120 seconds.
-
 3. Create Password Reset Code: Create a new key `reset:code:usr101` with the value `"883912"` that automatically deletes itself after 30 seconds.
 
 ---
@@ -352,9 +341,7 @@ Write and execute the appropriate Redis commands to perform the following action
 **C. Atomic Counter Operations**
 
 1. Track Daily Logins: A new user just logged in. Atomically increment the `metrics:daily_active_users` counter by 1.
-
 2. Batch Update Metrics: A bulk import added 50 new active users. Increase `metrics:daily_active_users` by 50 in a single operation.
-
 3. Manage Available Slots: A student just registered for a course. Decrement `metrics:available_course_slots` by 1.
 
 ---
@@ -362,9 +349,7 @@ Write and execute the appropriate Redis commands to perform the following action
 **D. Conditional Updates & Key Cleanup**
 
 1. Safe Configuration Update: Attempt to update `config:site_name` to `"EduCloud Pro"` only if the key does not already exist (ensure you do not overwrite existing configuration).
-
 2. Key Existence Check: Check if the key `promo:code:FALL2026` is still active in the system.
-
 3. Manual Cleanup: Manually delete the maintenance mode setting `config:maintenance_mode`.
 
 ---
@@ -391,19 +376,15 @@ Write and execute the appropriate Redis commands to perform the following action
 
 1. Retrieve User Profile Field: Fetch and display only the `email` of `user:1001`.
 
-       HGET user:1001 email
+   HGET user:1001 email
+2. Retrieve Full User Object: Read all fields and values stored inside `user:1002` in a single query.
 
-1. Retrieve Full User Object: Read all fields and values stored inside `user:1002` in a single query.
-
-       HGETALL ...
-
-1. Update Profile & Increment Field:
+   HGETALL ...
+3. Update Profile & Increment Field:
 
    - Change the `city` of `user:1001` to `"Wroclaw"`.
-
    - Increment the `age` of `user:1001` by 1 year (using `HINCRBY`).
-
-1. Inspect Hash Keys: List all field names (keys) stored inside `user:1001` without retrieving their values.
+4. Inspect Hash Keys: List all field names (keys) stored inside `user:1001` without retrieving their values.
 
 ---
 
@@ -411,15 +392,13 @@ Write and execute the appropriate Redis commands to perform the following action
 
 1. Inspect the Queue: View all pending support tickets currently in `support:queue` from first to last without deleting them.
 
-       LRANGE support:queue 0 -1
-
+   LRANGE support:queue 0 -1
 2. Process Queue Items (FIFO): A support agent is ready to process a request. Pop and retrieve the oldest ticket from the queue.
 
-       RPOP ...
-
+   RPOP ...
 3. Add Urgent Ticket: Push a new high-priority ticket `"ticket_104: VIP payment issue"` to the tail (right side) of `support:queue` so it gets processed next.
 
-       RPUSH ...
+   RPUSH ...
 
 ---
 
@@ -427,14 +406,11 @@ Write and execute the appropriate Redis commands to perform the following action
 
 1. Check Tag Membership: Check if the tag `"electronics"` exists inside `tags:smartphone`.
 
-       SISMEMBER tags:smartphone "electronics"
-
+   SISMEMBER tags:smartphone "electronics"
 2. Find Shared Attributes (Set Intersection): Find all common tags shared between laptops and smartphones (`tags:laptop` and `tags:smartphone`).
 
-       SINTER ...
-
+   SINTER ...
 3. Combine Collections (Set Union): Get a list of all unique tags across both `tags:laptop` and `tags:clearance` (without duplicates).
-
 4. Remove Tag: Remove the tag `"sale"` from `tags:laptop`.
 
 ---
@@ -461,15 +437,13 @@ Write and execute the appropriate Redis commands to perform the following action
 
 1. Retrieve Bottom 3 Players: Fetch the 3 players with the lowest scores (ascending order) along with their actual scores.
 
-       ZRANGE leaderboard:global 0 2 WITHSCORES
+   ZRANGE leaderboard:global 0 2 WITHSCORES
+2. Retrieve Top 3 Players (Leaderboard): Fetch the 3 players with the highest scores (descending order) along with their scores.
 
-1. Retrieve Top 3 Players (Leaderboard): Fetch the 3 players with the highest scores (descending order) along with their scores.
+   ZREVRANGE leaderboard:global 0 2 WITHSCORES
+3. Check Specific Player Rank: Find the global rank of `"Player_Charlie"` (where rank 0 represents the player with the highest score).
 
-       ZREVRANGE leaderboard:global 0 2 WITHSCORES
-
-2. Check Specific Player Rank: Find the global rank of `"Player_Charlie"` (where rank 0 represents the player with the highest score).
-
-       ZREVRANK ...
+   ZREVRANK ...
 
 ---
 
@@ -477,23 +451,18 @@ Write and execute the appropriate Redis commands to perform the following action
 
 1. Get Player Score: Retrieve the exact current score of `"Player_Bravo"`.
 
-       ZSCORE leaderboard:global "Player_Bravo"
+   ZSCORE leaderboard:global "Player_Bravo"
+2. Count Players in Range: Count how many players have a score between 1500 and 2500 (inclusive).
 
-1. Count Players in Range: Count how many players have a score between 1500 and 2500 (inclusive).
+   ZCOUNT ...
+3. Fetch Players by Score Range: List all players (and their scores) who have a score between 2000 and 3500, ordered from highest to lowest score.
 
-       ZCOUNT ...
-
-1. Fetch Players by Score Range: List all players (and their scores) who have a score between 2000 and 3500, ordered from highest to lowest score.
-
-       ZREVRANGEBYSCORE ...
+   ZREVRANGEBYSCORE ...
 
 ---
 
 **C. Score Updates & Player Removal**
 
 1. Increment Player Score: `"Player_Alpha"` completed a quest and earned 400 bonus points. Update their score atomically using `ZINCRBY`.
-
-1. Re-check Rank After Update: Check `"Player_Alpha"`'s new score and updated rank on the global leaderboard.
-
-1. Remove Inactive Player: `"Player_Echo"` deleted their account. Remove them from the leaderboard.
-
+2. Re-check Rank After Update: Check `"Player_Alpha"`'s new score and updated rank on the global leaderboard.
+3. Remove Inactive Player: `"Player_Echo"` deleted their account. Remove them from the leaderboard.
