@@ -259,15 +259,20 @@ _paginate: false
 1. Clone `nosql` repository in VS Code.
 2. Open a terminal window in the `mongo` folder.
 3. Run MongoDB: `docker compose up -d`
-4. Connect to MongoDB in VS Code (use MongoDB extension) with a connection string:
+
+---
+
+# Connect to Mongo with VS Code extension
+
+1. Connect to MongoDB in VS Code with a connection string:
     
     `mongodb://root:password@localhost:27017/?authSource=admin`
 
-5. Open a playground.
+2. Open a playground.
    
 ---
 
-# MongoDB Shell (`mongosh`)
+# Connect to Mongo with `Mongosh` (MongoDB Shell)
 
 - Official interactive CLI and JavaScript environment for MongoDB
 - Run CRUD queries, aggregation pipelines, and administrative commands
@@ -277,16 +282,25 @@ _paginate: false
 
 ---
 
-# Mongosh
+# Loading Sample Datasets
 
-- Launching from Docker container (terminal window)
+**Executing .js files with initial data (terminal window)**
 
-  `docker exec -it mongodb_lab mongosh -u root -p password --authenticationDatabase admin`
-
-- Executing .js files (terminal window)
+- employees.js
 
   `docker exec -i mongodb_lab mongosh -u root -p password --authenticationDatabase admin < /home/student/Desktop/nosql/04-mongo/employees.js`
 
+- ecommerce.js
+
+  `docker exec -i mongodb_lab mongosh -u root -p password --authenticationDatabase admin < /home/student/Desktop/nosql/04-mongo/ecommerce.js`
+
+---
+
+# Launching Mongosh
+
+**Launching Mongosh from Docker container (terminal window)**
+
+`docker exec -it mongodb_lab mongosh -u root -p password --authenticationDatabase admin`
 
 ---
 
@@ -300,6 +314,8 @@ _paginate: false
   db.coll.find()                  // finds documents in collection coll
   db.coll.insertOne({...})        // inserts data
   load("myScript.js")             // run Javascript file
+  ...
+  ...
   ```
 
 - Mongosh Cheat Sheet
@@ -313,9 +329,7 @@ _paginate: false
 
 # Task 1: Retrieve & Filter
 
-Run the `employees.js` script to load the sample dataset into `company_db.employees`.
-
-Write a query to retrieve all employees working in the `"Engineering"` department.
+Using `company_db.employees`, write a query to retrieve all employees working in the `"Engineering"` department.
 
 ---
 
@@ -416,11 +430,12 @@ Using `ecommerce_db.orders`, build a multi-stage aggregation pipeline that:
 1. Filters orders with `status: "COMPLETED"` (`$match`).
 2. Unwinds `items` (`$unwind: "$items"`).
 3. Groups by customer full name (`_id: "$customer.full_name"`) and calculates:
-   - `country`: `$first: "$customer.country"`,
-   - `total_spent`: `$sum: { $multiply: ["$items.quantity", "$items.unit_price"] }`,
-   - `items_bought`: `$sum: "$items.quantity"`.
+- `country`: `$first: "$customer.country"`,
+- `total_spent`: `$sum: { $multiply: ["$items.quantity", "$items.unit_price"]}`,
+- `items_bought`: `$sum: "$items.quantity"`.
 
 ---
 
-4. Filters customers with `total_spent` **strictly greater than** `200` (`$match: { total_spent: { $gt: 200 } }`).
+4. Filters customers with `total_spent` **strictly greater than** `200`
+   (`$match: { total_spent: { $gt: 200 } }`).
 5. Sorts by `total_spent` descending (`$sort`) and saves the result to a collection named `top_spenders` using `$out`.
