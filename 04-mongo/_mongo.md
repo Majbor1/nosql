@@ -96,7 +96,7 @@ _paginate: false
 
 # Read Example (`find` & `findOne`)
 
-**1. Retrieve all documents vs. a single document:**
+**Retrieve all documents vs. a single document:**
 
 ```javascript
 // All documents
