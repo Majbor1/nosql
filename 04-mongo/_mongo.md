@@ -263,6 +263,20 @@ _paginate: false
 
 ---
 
+# Loading Sample Datasets
+
+**Executing .js files with initial data (terminal window)**
+
+- employees.js
+
+  `docker exec -i mongodb_lab mongosh -u root -p password --authenticationDatabase admin < /home/student/Desktop/nosql/04-mongo/employees.js`
+
+- ecommerce.js
+
+  `docker exec -i mongodb_lab mongosh -u root -p password --authenticationDatabase admin < /home/student/Desktop/nosql/04-mongo/ecommerce.js`
+
+---
+
 # Connect to Mongo with VS Code extension
 
 1. Connect to MongoDB in VS Code with a connection string:
@@ -283,20 +297,6 @@ _paginate: false
 
 ---
 
-# Loading Sample Datasets
-
-**Executing .js files with initial data (terminal window)**
-
-- employees.js
-
-  `docker exec -i mongodb_lab mongosh -u root -p password --authenticationDatabase admin < /home/student/Desktop/nosql/04-mongo/employees.js`
-
-- ecommerce.js
-
-  `docker exec -i mongodb_lab mongosh -u root -p password --authenticationDatabase admin < /home/student/Desktop/nosql/04-mongo/ecommerce.js`
-
----
-
 # Launching Mongosh
 
 **Launching Mongosh from Docker container (terminal window)**
@@ -312,7 +312,7 @@ _paginate: false
   show dbs                        // show databases
   use <database_name>             // switch database
   show collections                // show collections
-  db.coll.find()                  // finds documents in collection coll
+  db.coll.find()                  // finds documents in collection `coll`
   db.coll.insertOne({...})        // inserts data
   load("myScript.js")             // run Javascript file
   ...
