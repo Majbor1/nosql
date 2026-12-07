@@ -259,6 +259,7 @@ _paginate: false
 1. Clone `nosql` repository in VS Code.
 2. Open a terminal window in the `mongo` folder.
 3. Run MongoDB: `docker compose up -d`
+4. Verify container status: `docker ps`
 
 ---
 
