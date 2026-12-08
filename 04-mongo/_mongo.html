@@ -273,31 +273,10 @@ db.<span class="hljs-property">employees</span>.<span class="hljs-title function
 <li>Clone <code>nosql</code> repository in VS Code.</li>
 <li>Open a terminal window in the <code>mongo</code> folder.</li>
 <li>Run MongoDB: <code>docker compose up -d</code></li>
+<li>Verify container status: <code>docker ps</code></li>
 </ol>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-theme="default" lang="en-US" data-marpit-pagination="20" style="--paginate:true;--theme:default;" data-marpit-pagination-total="37" data-size="16:9">
-<h1 id="connect-to-mongo-with-vs-code-extension">Connect to Mongo with VS Code extension</h1>
-<ol>
-<li>
-<p>Connect to MongoDB in VS Code with a connection string:</p>
-<p><code>mongodb://root:password@localhost:27017/?authSource=admin</code></p>
-</li>
-<li>
-<p>Open a playground.</p>
-</li>
-</ol>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="default" lang="en-US" data-marpit-pagination="21" style="--paginate:true;--theme:default;" data-marpit-pagination-total="37" data-size="16:9">
-<h1 id="connect-to-mongo-with-mongosh-mongodb-shell">Connect to Mongo with <code>Mongosh</code> (MongoDB Shell)</h1>
-<ul>
-<li>Official interactive CLI and JavaScript environment for MongoDB</li>
-<li>Run CRUD queries, aggregation pipelines, and administrative commands</li>
-<li>Execute <code>.js</code> scripts and seed files (e.g., <code>employees.js</code>, <code>ecommerce.js</code>)</li>
-<li>Supports JS syntax, variables, loops, and <code>console.table()</code> output</li>
-<li>Works interactively or via <code>docker exec</code> without local installation</li>
-</ul>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="default" lang="en-US" data-marpit-pagination="22" style="--paginate:true;--theme:default;" data-marpit-pagination-total="37" data-size="16:9">
 <h1 id="loading-sample-datasets">Loading Sample Datasets</h1>
 <p><strong>Executing .js files with initial data (terminal window)</strong></p>
 <ul>
@@ -309,6 +288,28 @@ db.<span class="hljs-property">employees</span>.<span class="hljs-title function
 <p>ecommerce.js</p>
 <p><code>docker exec -i mongodb_lab mongosh -u root -p password --authenticationDatabase admin &lt; /home/student/Desktop/nosql/04-mongo/ecommerce.js</code></p>
 </li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="default" lang="en-US" data-marpit-pagination="21" style="--paginate:true;--theme:default;" data-marpit-pagination-total="37" data-size="16:9">
+<h1 id="connect-to-mongo-with-vs-code-extension">Connect to Mongo with VS Code extension</h1>
+<ol>
+<li>
+<p>Connect to MongoDB in VS Code with a connection string:</p>
+<p><code>mongodb://root:password@localhost:27017/?authSource=admin</code></p>
+</li>
+<li>
+<p>Open a playground.</p>
+</li>
+</ol>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="default" lang="en-US" data-marpit-pagination="22" style="--paginate:true;--theme:default;" data-marpit-pagination-total="37" data-size="16:9">
+<h1 id="connect-to-mongo-with-mongosh-mongodb-shell">Connect to Mongo with <code>Mongosh</code> (MongoDB Shell)</h1>
+<ul>
+<li>Official interactive CLI and JavaScript environment for MongoDB</li>
+<li>Run CRUD queries, aggregation pipelines, and administrative commands</li>
+<li>Execute <code>.js</code> scripts and seed files (e.g., <code>employees.js</code>, <code>ecommerce.js</code>)</li>
+<li>Supports JS syntax, variables, loops, and <code>console.table()</code> output</li>
+<li>Works interactively or via <code>docker exec</code> without local installation</li>
 </ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-theme="default" lang="en-US" data-marpit-pagination="23" style="--paginate:true;--theme:default;" data-marpit-pagination-total="37" data-size="16:9">
@@ -324,7 +325,7 @@ db.<span class="hljs-property">employees</span>.<span class="hljs-title function
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>show dbs                        // show databases
 use &lt;database_name&gt;             // switch database
 show collections                // show collections
-db.coll.find()                  // finds documents in collection coll
+db.coll.find()                  // finds documents in collection `coll`
 db.coll.insertOne({...})        // inserts data
 load(&quot;myScript.js&quot;)             // run Javascript file
 ...
